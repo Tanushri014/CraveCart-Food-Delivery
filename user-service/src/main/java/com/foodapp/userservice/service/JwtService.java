@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import com.foodapp.userservice.entity.User;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
@@ -34,4 +35,10 @@ public class JwtService {
              .signWith(key)
              .compact();
  }
+ 
+ 
+ public Claims readToken(String token) {
+	    return Jwts.parser().verifyWith(key).build()
+	            .parseSignedClaims(token).getPayload();
+	}
 }
