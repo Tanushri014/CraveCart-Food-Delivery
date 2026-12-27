@@ -8,3 +8,4 @@ desc addresses;
 desc users;
 
 
+select * from users;
