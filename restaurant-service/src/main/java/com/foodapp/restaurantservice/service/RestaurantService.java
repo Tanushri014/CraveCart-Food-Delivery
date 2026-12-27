@@ -46,6 +46,30 @@ public class RestaurantService {
     	return allRestaurants.stream().map(RestaurantResponse::from).toList();
     	
     }
+    public RestaurantResponse findMine(Long ownerId) {
+        return restaurantRepository.findByOwnerId(ownerId)
+                .map(RestaurantResponse::from)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    public RestaurantResponse update(Long ownerId, Long id, RestaurantRequest dto) {
+        Restaurant r = restaurantRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!r.getOwnerId().equals(ownerId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+        r.setName(dto.name());
+        r.setDescription(dto.description());
+        r.setImageUrl(dto.imageUrl());
+        r.setPhone(dto.phone());
+        r.setAddress(dto.address());
+        r.setCity(dto.city());
+        r.setLatitude(dto.latitude());
+        r.setLongitude(dto.longitude());
+        r.setOpeningTime(dto.openingTime());
+        r.setClosingTime(dto.closingTime());
+        return RestaurantResponse.from(restaurantRepository.save(r));
+    }
     
     public RestaurantResponse findById(Long id) {
     	Restaurant r=restaurantRepository.findById(id).orElseThrow(()->new ResponseStatusException(
