@@ -1,18 +1,28 @@
 package com.foodapp.orderservice.service;
 
 import java.math.BigDecimal;
-import java.time.*;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+
+import org.springframework.cloud.client.circuitbreaker.CircuitBreakerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import com.foodapp.orderservice.client.*;
+
+import com.foodapp.orderservice.client.DeliveryClient;
+import com.foodapp.orderservice.client.MenuClient;
+import com.foodapp.orderservice.client.RestaurantClient;
+import com.foodapp.orderservice.client.UserClient;
 import com.foodapp.orderservice.dto.OrderRequest;
-import com.foodapp.orderservice.entity.*;
+import com.foodapp.orderservice.entity.FoodOrder;
+import com.foodapp.orderservice.entity.OrderItem;
 import com.foodapp.orderservice.repository.OrderRepository;
+
 import feign.FeignException;
 import lombok.RequiredArgsConstructor;
 
@@ -24,15 +34,17 @@ public class OrderService {
     private final RestaurantClient restaurantClient;
     private final MenuClient menuClient;
     private final DeliveryClient deliveryClient;
+    private final CircuitBreakerFactory<?, ?> breakers;
+
     public FoodOrder quote(Long userId, String token, OrderRequest request) {
-        var address = call(() -> userClient.address(token, request.addressId()));
-        var restaurant = call(() -> restaurantClient.get(request.restaurantId()));
+        var address = call("user", () -> userClient.address(token, request.addressId()));
+        var restaurant = call("restaurant", () -> restaurantClient.get(request.restaurantId()));
         if (!isOpen(restaurant.openingTime(), restaurant.closingTime())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Restaurant is closed");
         }
 
         var ids = request.items().stream().map(OrderRequest.Item::menuItemId).toList();
-        var dishes = call(() -> menuClient.byIds(ids)).stream()
+        var dishes = call("menu", () -> menuClient.byIds(ids)).stream()
                 .collect(Collectors.toMap(MenuClient.Dish::id, Function.identity()));
 
         FoodOrder order = new FoodOrder();
@@ -54,13 +66,11 @@ public class OrderService {
             order.getItems().add(item);
         }
 
-        BigDecimal charge;
-        try {
-            charge = deliveryClient.charge(token, restaurant.latitude(), restaurant.longitude(),
-                    address.latitude(), address.longitude()).charge();
-        } catch (FeignException e) {
-            charge = BigDecimal.valueOf(50); // fallback
-        } // until Delivery Service exists
+        BigDecimal charge = breakers.create("delivery").run(
+                () -> deliveryClient.charge(token, restaurant.latitude(), restaurant.longitude(),
+                        address.latitude(), address.longitude()).charge(),
+                error -> BigDecimal.valueOf(50));
+
         order.setUserId(userId);
         order.setRestaurantId(request.restaurantId());
         order.setRestaurantName(restaurant.name());
@@ -101,13 +111,14 @@ public class OrderService {
                        : !now.isBefore(open) || now.isBefore(close);
     }
 
-    private <T> T call(Supplier<T> remote) {
-        try {
-            return remote.get();
-        } catch (FeignException.NotFound e) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Address or restaurant not found");
-        } catch (FeignException e) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Please try again later");
-        }
+    private <T> T call(String name, Supplier<T> remote) {
+        return breakers.create(name).run(remote, error -> {
+            if (error instanceof FeignException.NotFound) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Address or restaurant not found");
+            }
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Please try again later");
+        });
     }
 }
