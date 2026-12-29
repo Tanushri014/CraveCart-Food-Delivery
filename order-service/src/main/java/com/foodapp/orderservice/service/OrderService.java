@@ -23,7 +23,7 @@ public class OrderService {
     private final UserClient userClient;
     private final RestaurantClient restaurantClient;
     private final MenuClient menuClient;
-
+    private final DeliveryClient deliveryClient;
     public FoodOrder quote(Long userId, String token, OrderRequest request) {
         var address = call(() -> userClient.address(token, request.addressId()));
         var restaurant = call(() -> restaurantClient.get(request.restaurantId()));
@@ -54,7 +54,13 @@ public class OrderService {
             order.getItems().add(item);
         }
 
-        BigDecimal charge = BigDecimal.valueOf(50); // until Delivery Service exists
+        BigDecimal charge;
+        try {
+            charge = deliveryClient.charge(token, restaurant.latitude(), restaurant.longitude(),
+                    address.latitude(), address.longitude()).charge();
+        } catch (FeignException e) {
+            charge = BigDecimal.valueOf(50); // fallback
+        } // until Delivery Service exists
         order.setUserId(userId);
         order.setRestaurantId(request.restaurantId());
         order.setRestaurantName(restaurant.name());

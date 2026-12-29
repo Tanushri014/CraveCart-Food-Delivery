@@ -9,6 +9,10 @@ public interface RestaurantClient {
     @GetMapping("/restaurants/{id}")
     Restaurant get(@PathVariable("id") Long id);
 
-    record Restaurant(Long ownerId,String name, String address, LocalTime openingTime, LocalTime closingTime) {
-    }
+    record Restaurant(Long ownerId, String name, String address, Double latitude,
+            Double longitude, LocalTime openingTime, LocalTime closingTime) {
+}
+    
+    
+    
 }
