@@ -26,7 +26,9 @@ public class SecurityConfig {
                             .hasRole("RESTAURANT_OWNER")
                         .requestMatchers("/orders/available", "/orders/*/assign",
                                 "/orders/*/delivery-status", "/orders/*/payment")
+                        
                             .hasRole("DELIVERY_PARTNER")
+                            .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/orders", "/orders/quote").hasRole("CUSTOMER")
                         .requestMatchers(HttpMethod.GET, "/orders/my", "/orders/*").hasRole("CUSTOMER")
                         .anyRequest().denyAll())

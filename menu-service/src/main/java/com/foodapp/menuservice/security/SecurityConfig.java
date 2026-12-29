@@ -22,6 +22,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/error").permitAll()
+                        .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/restaurants/*/menu", "/menu-items").permitAll()
                         .anyRequest().hasRole("RESTAURANT_OWNER"))
                 .exceptionHandling(e -> e.authenticationEntryPoint(

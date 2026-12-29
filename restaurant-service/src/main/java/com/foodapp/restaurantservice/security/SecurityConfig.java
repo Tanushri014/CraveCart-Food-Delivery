@@ -25,6 +25,7 @@ public class SecurityConfig {
                         .requestMatchers("/restaurants/mine").hasRole("RESTAURANT_OWNER")
                         .requestMatchers(HttpMethod.GET, "/restaurants", "/restaurants/*").permitAll()
                         .requestMatchers("/restaurants/**").hasRole("RESTAURANT_OWNER")
+                        .requestMatchers("/actuator/**").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

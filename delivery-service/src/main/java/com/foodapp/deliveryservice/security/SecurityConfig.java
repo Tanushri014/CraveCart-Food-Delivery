@@ -23,6 +23,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/delivery/charge").hasRole("CUSTOMER")
+                        .requestMatchers("/actuator/**").permitAll()
                         .anyRequest().hasRole("DELIVERY_PARTNER"))
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
