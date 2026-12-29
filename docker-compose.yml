@@ -1,0 +1,84 @@
+name: food-delivery
+
+x-app: &app
+  restart: on-failure
+  depends_on:
+    mysql:
+      condition: service_healthy
+
+x-env: &env
+  SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+  DB_PASSWORD: ${DB_PASSWORD}
+  JWT_SECRET: ${JWT_SECRET}
+  EUREKA_URL: http://eureka-server:8761/eureka
+  TZ: Asia/Kolkata
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      retries: 15
+
+  eureka-server:
+    build: ./eureka-server
+    ports: ["8761:8761"]
+
+  api-gateway:
+    <<: *app
+    build: ./api-gateway
+    ports: ["8080:8080"]
+    environment: { <<: *env, EUREKA_HOST: api-gateway }
+
+  user-service:
+    <<: *app
+    build: ./user-service
+    ports: ["8081:8081"]
+    environment:
+      <<: *env
+      EUREKA_HOST: user-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/user_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+
+  restaurant-service:
+    <<: *app
+    build: ./restaurant-service
+    ports: ["8082:8082"]
+    environment:
+      <<: *env
+      EUREKA_HOST: restaurant-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/restaurant_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+
+  menu-service:
+    <<: *app
+    build: ./menu-service
+    ports: ["8083:8083"]
+    environment:
+      <<: *env
+      EUREKA_HOST: menu-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/menu_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+
+  order-service:
+    <<: *app
+    build: ./order-service
+    ports: ["8084:8084"]
+    environment:
+      <<: *env
+      EUREKA_HOST: order-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/order_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+
+  delivery-service:
+    <<: *app
+    build: ./delivery-service
+    ports: ["8085:8085"]
+    environment:
+      <<: *env
+      EUREKA_HOST: delivery-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/delivery_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+
+volumes:
+  mysql-data:
