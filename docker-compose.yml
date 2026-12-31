@@ -7,7 +7,9 @@ x-app: &app
       condition: service_healthy
 
 x-env: &env
+  SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
   SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+  DB_USERNAME: ${DB_USERNAME}  
   DB_PASSWORD: ${DB_PASSWORD}
   JWT_SECRET: ${JWT_SECRET}
   EUREKA_URL: http://eureka-server:8761/eureka
