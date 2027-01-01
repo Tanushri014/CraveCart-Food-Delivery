@@ -1,6 +1,7 @@
 import Placeholder from "../components/Placeholder";
 import { Routes } from "react-router";
 import { Route } from "react-router";
+import LoginPage from "../features/auth/LoginPage";
 import RegisterPage from "../features/auth/RegisterPage";
 function AppRoutes(){
 return(
@@ -12,7 +13,7 @@ return(
       <Route path="/orders" element={<Placeholder title="My Orders" />} />
       <Route path="/profile" element={<Placeholder title="Profile" />} />
 <Route path="/register" element={<RegisterPage/>}/>
-
+<Route path="/login" element={<LoginPage />} />
 
 </Routes>
 

@@ -17,6 +17,7 @@ function Header(){
   <Link to="/cart">Cart</Link>
   <Link to="/orders">My Orders</Link>
   <Link to="/profile">Profile</Link>
+  <Link to="/login">Log in</Link>
 </nav>
         </header>
 
