@@ -38,7 +38,7 @@ const isCustomer = !role || role === "CUSTOMER";
     : <Link to="/login">Log in</Link>}
 
     {role === "DELIVERY_PARTNER" && <Link to="/delivery">Deliveries</Link>}
-
+{role === "RESTAURANT_OWNER" && <Link to="/owner/menu">My menu</Link>}
     {role === "RESTAURANT_OWNER" && <Link to="/owner/restaurant">My restaurant</Link>}
 </nav>
         </header>
