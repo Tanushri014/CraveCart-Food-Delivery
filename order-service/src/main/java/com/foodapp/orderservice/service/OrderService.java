@@ -42,7 +42,7 @@ public class OrderService {
         if (!isOpen(restaurant.openingTime(), restaurant.closingTime())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Restaurant is closed");
         }
-
+        
         var ids = request.items().stream().map(OrderRequest.Item::menuItemId).toList();
         var dishes = call("menu", () -> menuClient.byIds(ids)).stream()
                 .collect(Collectors.toMap(MenuClient.Dish::id, Function.identity()));
