@@ -11,6 +11,7 @@ import OrdersPage from "../features/order/OrdersPage";
 import CheckoutPage from "../features/order/CheckoutPage";
 import DeliveryPage from "../features/delivery/DeliveryPage";
 import OwnerOrdersPage from "../features/order/OwnerOrdersPage";
+import OwnerRestaurantPage from "../features/restaurant/OwnerRestaurantPage";
 function AppRoutes() {
   return (
     <Routes>
@@ -25,6 +26,8 @@ function AppRoutes() {
       <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
 <Route path="/restaurants/:id" element={<RestaurantDetailsPage />} />
 <Route path="/delivery" element={<ProtectedRoute><DeliveryPage /></ProtectedRoute>} />
+
+<Route path="/owner/restaurant" element={<ProtectedRoute><OwnerRestaurantPage /></ProtectedRoute>} />
    
     </Routes>
   );
