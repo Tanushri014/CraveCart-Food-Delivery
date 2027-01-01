@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import client from "../../api/client";
 import "./restaurant.css";
-
+import { addItem } from "../order/cartStore";
 function Details({ id }) {
   const [state, setState] = useState({ loading: true });
 
@@ -42,8 +42,10 @@ function Details({ id }) {
             <p>{d.description}</p>
             <p>{d.category}{d.quantityGrams ? ` · ${d.quantityGrams} g` : ""}</p>
             <p>₹{d.price}</p>
-            {!d.available && <p className="error">Sold out</p>}
-          </article>
+            {d.available
+  ? <button onClick={() => addItem(r, d)}>Add to cart</button>
+  : <p className="error">Sold out</p>}
+           </article>
         ))}
       </div>
     </>

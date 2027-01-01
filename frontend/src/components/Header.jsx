@@ -2,14 +2,23 @@ import "./Header.css"
 import { Link } from "react-router";
 import { useLocation, useNavigate } from "react-router";
 import { isLoggedIn } from "../features/auth/token";
+
+
+import { clearCart,useCart } from "../features/order/cartStore";
 function Header(){
 
   useLocation(); // re-renders the header when the page changes
 const navigate = useNavigate();
+const { items } = useCart();
+const count = items.reduce((sum, i) => sum + i.qty, 0);
 const logout = () => {
   localStorage.removeItem("token");
+  clearCart();
   navigate("/login");
+
+
 };
+
     return (
         <header className="header">
 <span className="logo">CraveCart</span>
@@ -23,7 +32,7 @@ const logout = () => {
 
           <Link to="/">Home</Link>
           <Link to="/restaurants">Restaurants</Link>
-  <Link to="/cart">Cart</Link>
+  <Link to="/cart">Cart{count >0&&`(${count})`}</Link>
   <Link to="/orders">My Orders</Link>
   <Link to="/profile">Profile</Link>
   {isLoggedIn()
