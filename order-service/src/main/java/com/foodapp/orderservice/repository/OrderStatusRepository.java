@@ -24,4 +24,8 @@ public interface OrderStatusRepository extends JpaRepository<FoodOrder, Long> {
             + "o.rejectionReason = 'No delivery partner available' "
             + "where o.status = 'ACCEPTED' and o.acceptedAt < :limit")
     int cancelUnassigned(@Param("limit") LocalDateTime limit);
+
+
+
+    List<FoodOrder> findByDeliveryPartnerId(Long deliveryPartnerId);
 }

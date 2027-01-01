@@ -36,6 +36,8 @@ const isCustomer = !role || role === "CUSTOMER";
   {isLoggedIn()
     ? <Link to="/login" onClick={(e) => { e.preventDefault(); logout(); }}>Log out</Link>
     : <Link to="/login">Log in</Link>}
+
+    {role === "DELIVERY_PARTNER" && <Link to="/delivery">Deliveries</Link>}
 </nav>
         </header>
 

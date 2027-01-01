@@ -24,7 +24,7 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/orders/restaurant/*", "/orders/*/restaurant-status")
                             .hasRole("RESTAURANT_OWNER")
-                        .requestMatchers("/orders/available", "/orders/*/assign",
+                        .requestMatchers("/orders/assigned","/orders/available", "/orders/*/assign",
                                 "/orders/*/delivery-status", "/orders/*/payment")
                         
                             .hasRole("DELIVERY_PARTNER")

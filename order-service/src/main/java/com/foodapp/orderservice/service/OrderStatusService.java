@@ -40,7 +40,9 @@ public class OrderStatusService {
         order.setStatus(status);
         return repository.save(order);
     }
-
+public List<FoodOrder> assigned(Long partnerId) {
+    return repository.findByDeliveryPartnerId(partnerId);
+}
     public List<FoodOrder> available(String city) {
         return repository.findByStatusAndCityIgnoreCase("ACCEPTED", city);
     }

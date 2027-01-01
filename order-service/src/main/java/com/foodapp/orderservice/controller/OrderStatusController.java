@@ -17,6 +17,10 @@ public class OrderStatusController {
     public List<FoodOrder> forRestaurant(Authentication auth, @PathVariable Long restaurantId) {
         return service.forRestaurant(id(auth), restaurantId);
     }
+    @GetMapping("/assigned")
+public List<FoodOrder> assigned(Authentication auth) {
+    return service.assigned(id(auth));
+}
 
     @PatchMapping("/{orderId}/restaurant-status")
     public FoodOrder restaurantStatus(Authentication auth, @PathVariable Long orderId,
