@@ -13,10 +13,11 @@ import DeliveryPage from "../features/delivery/DeliveryPage";
 import OwnerOrdersPage from "../features/order/OwnerOrdersPage";
 import OwnerRestaurantPage from "../features/restaurant/OwnerRestaurantPage";
 import OwnerMenuPage from "../features/restaurant/OwnerMenuPage";
+import HomePage from "../features/home/HomePage";
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Placeholder title="Home" />} />
+      <Route path="/" element={<HomePage/>} />
       <Route path="/restaurants" element={<RestaurantListPage/>} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
