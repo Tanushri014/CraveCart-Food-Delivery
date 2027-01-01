@@ -4,16 +4,20 @@ import RegisterPage from "../features/auth/RegisterPage";
 import LoginPage from "../features/auth/LoginPage";
 import ProtectedRoute from "./ProtectedRoute";
 
+import RestaurantListPage from "../features/restaurant/RestaurantListPage";
 function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Placeholder title="Home" />} />
-      <Route path="/restaurants" element={<Placeholder title="Restaurants" />} />
+      <Route path="/restaurants" element={<RestaurantListPage/>} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/cart" element={<ProtectedRoute><Placeholder title="Cart" /></ProtectedRoute>} />
       <Route path="/orders" element={<ProtectedRoute><Placeholder title="My Orders" /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute><Placeholder title="Profile" /></ProtectedRoute>} />
+
+
+   
     </Routes>
   );
 }
