@@ -11,3 +11,9 @@ export function isLoggedIn() {
     return false;
   }
 }
+
+export function getRole() {
+  if (!isLoggedIn()) return null;
+  const part = localStorage.getItem("token").split(".")[1];
+  return JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/"))).role;
+}
