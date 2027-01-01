@@ -5,7 +5,7 @@ import LoginPage from "../features/auth/LoginPage";
 import ProtectedRoute from "./ProtectedRoute";
 import RestaurantDetailsPage from "../features/restaurant/RestaurantDetailsPage";
 import RestaurantListPage from "../features/restaurant/RestaurantListPage";
-
+import ProfilePage from "../features/auth/ProfilePage";
 import CartPage from "../features/order/CartPage";
 function AppRoutes() {
   return (
@@ -16,7 +16,7 @@ function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/cart" element={<ProtectedRoute><CartPage/></ProtectedRoute>} />
       <Route path="/orders" element={<ProtectedRoute><Placeholder title="My Orders" /></ProtectedRoute>} />
-      <Route path="/profile" element={<ProtectedRoute><Placeholder title="Profile" /></ProtectedRoute>} />
+      <Route path="/profile" element={<ProtectedRoute><ProfilePage/></ProtectedRoute>} />
 <Route path="/restaurants/:id" element={<RestaurantDetailsPage />} />
 
    
