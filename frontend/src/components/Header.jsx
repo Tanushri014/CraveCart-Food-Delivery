@@ -26,20 +26,26 @@ const isCustomer = !role || role === "CUSTOMER";
 <span className="logo">CraveCart</span>
 <nav>
   <Link to="/">Home</Link>
-  <Link to="/restaurants">Restaurants</Link>
+
   {isCustomer && <>
+    <Link to="/restaurants">Restaurants</Link>
     <Link to="/cart">Cart{count > 0 && ` (${count})`}</Link>
     <Link to="/orders">My Orders</Link>
   </>}
-  {role === "RESTAURANT_OWNER" && <Link to="/owner/orders">Restaurant orders</Link>}
-  <Link to="/profile">Profile</Link>
+
+  {role === "RESTAURANT_OWNER" && <>
+    <Link to="/owner/restaurant">My restaurant</Link>
+    <Link to="/owner/orders">Restaurant orders</Link>
+    <Link to="/owner/menu">My menu</Link>
+  </>}
+
+  {role === "DELIVERY_PARTNER" && <Link to="/delivery">Deliveries</Link>}
+
+  {role === "CUSTOMER" && <Link to="/profile">Profile</Link>}
+
   {isLoggedIn()
     ? <Link to="/login" onClick={(e) => { e.preventDefault(); logout(); }}>Log out</Link>
     : <Link to="/login">Log in</Link>}
-
-    {role === "DELIVERY_PARTNER" && <Link to="/delivery">Deliveries</Link>}
-{role === "RESTAURANT_OWNER" && <Link to="/owner/menu">My menu</Link>}
-    {role === "RESTAURANT_OWNER" && <Link to="/owner/restaurant">My restaurant</Link>}
 </nav>
         </header>
 

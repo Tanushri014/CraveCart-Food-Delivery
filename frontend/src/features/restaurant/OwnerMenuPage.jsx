@@ -65,6 +65,7 @@ function OwnerMenuPage() {
       <div className="grid">
         {menu?.map((d) => (
           <article className="card" key={d.id}>
+             {d.imageUrl && <img src={d.imageUrl} alt={d.name} />}
             <h3>{d.name}</h3>
             <p>₹{d.price} · {d.available ? "Available" : "Sold out"}</p>
             <button onClick={() => reset(d)}>Edit</button>{" "}

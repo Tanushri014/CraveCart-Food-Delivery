@@ -5,9 +5,9 @@ import "../restaurant/restaurant.css";
 import "./home.css";
 
 const slides = [
-  { title: "Hot food, delivered to your door", text: "Order from restaurants in your city" },
-  { title: "Pay on delivery", text: "Pay when your food arrives" },
-  { title: "Follow your order", text: "See its status under My Orders" },
+  { title: "Hot food, delivered to your door", text: "Order from restaurants in your city", image: "/images/banners/slide-1.jpg" },
+  { title: "Pay on delivery", text: "Pay when your food arrives", image: "/images/banners/slide-2.jpg" },
+  { title: "Follow your order", text: "See its status under My Orders", image: "/images/banners/slide-1.jpg" },
 ];
 
 function Slider() {
@@ -20,7 +20,8 @@ function Slider() {
   }, [index]);
 
   return (
-    <div className="slider">
+    <div className="slider" style={{ backgroundImage:
+  `linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / .5)), url(${slides[index].image})` }}>
       <h1>{slides[index].title}</h1>
       <p>{slides[index].text}</p>
       <Link className="cta" to="/restaurants">Order now</Link>

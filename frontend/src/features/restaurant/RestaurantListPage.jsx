@@ -30,16 +30,12 @@ function Results({ city, onRetry }) {
     <div className="grid">
       {state.list.map((r) => (
        <Link className="card" key={r.id} to={`/restaurants/${r.id}`}>
-
-<h3>{r.name}</h3>
+  {r.imageUrl && <img src={r.imageUrl} alt={r.name} />}
+  <h3>{r.name}</h3>
   <p>{r.description}</p>
   <p>{r.address}, {r.city}</p>
   <p>{time(r.openingTime)} to {time(r.closingTime)}</p>
-
-
-       </Link>
-
-
+</Link>
       ))}
     </div>
   );

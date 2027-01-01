@@ -38,6 +38,7 @@ function Details({ id }) {
       <div className="grid">
         {menu.map((d) => (
           <article className="card" key={d.id}>
+            {d.imageUrl && <img src={d.imageUrl} alt={d.name} />}
             <h3>{d.name}</h3>
             <p>{d.description}</p>
             <p>{d.category}{d.quantityGrams ? ` · ${d.quantityGrams} g` : ""}</p>

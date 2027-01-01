@@ -39,7 +39,7 @@ body { background: #fff8f3; line-height: 1.5; }
 #root .slider { background: linear-gradient(120deg, var(--dark), #ea580c); }
 #root .slider button { background: none; padding: 6px 8px; }
 #root .slider .cta { background: white; color: var(--dark); }
-
+#root .slider { background-size: cover; background-position: center; min-height: 320px; }
 @media (max-width: 700px) {
   #root .header { position: static; padding: 12px 16px; }
   #root .footer { padding: 16px; }
