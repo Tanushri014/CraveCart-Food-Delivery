@@ -21,6 +21,7 @@ function CartPage() {
         </p>
       ))}
       <h3>Subtotal: ₹{subtotal.toFixed(2)}</h3>
+      <p><Link to="/checkout">Proceed to checkout</Link></p>
       <button onClick={clearCart}>Clear cart</button>
     </section>
   );
