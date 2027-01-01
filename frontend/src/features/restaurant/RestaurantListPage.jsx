@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+
 import client from "../../api/client";
 import "./restaurant.css";
-
+import { Link, useSearchParams } from "react-router";
 const time = (t) => t?.slice(0, 5);
 
 function Results({ city, onRetry }) {
@@ -29,12 +29,17 @@ function Results({ city, onRetry }) {
   return (
     <div className="grid">
       {state.list.map((r) => (
-        <article className="card" key={r.id}>
-          <h3>{r.name}</h3>
-          <p>{r.description}</p>
-          <p>{r.address}, {r.city}</p>
-          <p>{time(r.openingTime)} to {time(r.closingTime)}</p>
-        </article>
+       <Link className="card" key={r.id} to={`/restaurants/${r.id}`}>
+
+<h3>{r.name}</h3>
+  <p>{r.description}</p>
+  <p>{r.address}, {r.city}</p>
+  <p>{time(r.openingTime)} to {time(r.closingTime)}</p>
+
+
+       </Link>
+
+
       ))}
     </div>
   );
