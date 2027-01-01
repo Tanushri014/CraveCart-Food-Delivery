@@ -69,8 +69,10 @@ public class OrderService {
         BigDecimal charge = breakers.create("delivery").run(
                 () -> deliveryClient.charge(token, restaurant.latitude(), restaurant.longitude(),
                         address.latitude(), address.longitude()).charge(),
-                error -> BigDecimal.valueOf(50));
-
+                error -> {
+    System.out.println("Delivery charge failed: " + error);
+    return BigDecimal.valueOf(50);
+});
         order.setUserId(userId);
         order.setRestaurantId(request.restaurantId());
         order.setRestaurantName(restaurant.name());
