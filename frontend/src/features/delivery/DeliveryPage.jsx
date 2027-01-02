@@ -12,7 +12,7 @@ function DeliveryPage() {
   const load = useCallback(async () => {
     try {
       const { data } = await client.get("/orders/assigned");
-      setMine(data.filter((o) => o.status !== "DELIVERED"));
+     setMine(data.filter((o) => !["DELIVERED", "CANCELLED"].includes(o.status)));
       const res = await client.get("/delivery/orders/available");
       setWaiting(res.data);
       setStatus("online");

@@ -32,7 +32,11 @@ public class MenuController {
             @PathVariable Long id, @RequestParam boolean available) {
         return service.setAvailability(token, id, available);
     }
-
+@DeleteMapping("/menu-items/{id}")
+@ResponseStatus(HttpStatus.NO_CONTENT)
+public void delete(@RequestHeader("Authorization") String token, @PathVariable Long id) {
+    service.delete(token, id);
+}
     @GetMapping("/restaurants/{restaurantId}/menu")
     public List<MenuItem> menu(@PathVariable Long restaurantId) {
         return service.menu(restaurantId);

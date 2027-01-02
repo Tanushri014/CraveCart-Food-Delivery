@@ -53,7 +53,15 @@ public List<FoodOrder> assigned(Long partnerId) {
         }
         return find(id);
     }
-
+public FoodOrder cancel(Long userId, Long id) {
+    if (repository.cancelByCustomer(id, userId) == 0) {
+        if (!find(id).getUserId().equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        throw new ResponseStatusException(HttpStatus.CONFLICT, "This order can't be cancelled now");
+    }
+    return find(id);
+}
     public FoodOrder deliveryUpdate(Long partnerId, Long id, String status) {
         FoodOrder order = ofPartner(partnerId, id);
         switch (status) {

@@ -21,7 +21,10 @@ public class OrderStatusController {
 public List<FoodOrder> assigned(Authentication auth) {
     return service.assigned(id(auth));
 }
-
+@PatchMapping("/{orderId}/cancel")
+public FoodOrder cancel(Authentication auth, @PathVariable Long orderId) {
+    return service.cancel(id(auth), orderId);
+}
     @PatchMapping("/{orderId}/restaurant-status")
     public FoodOrder restaurantStatus(Authentication auth, @PathVariable Long orderId,
             @RequestParam String status, @RequestParam(required = false) String reason) {

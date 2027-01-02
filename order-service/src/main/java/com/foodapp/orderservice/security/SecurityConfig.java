@@ -31,6 +31,7 @@ public class SecurityConfig {
                             .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/orders", "/orders/quote").hasRole("CUSTOMER")
                         .requestMatchers(HttpMethod.GET, "/orders/my", "/orders/*").hasRole("CUSTOMER")
+                        .requestMatchers(HttpMethod.PATCH, "/orders/*/cancel").hasRole("CUSTOMER")
                         .anyRequest().denyAll())
                 .exceptionHandling(e -> e.authenticationEntryPoint(
                         new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

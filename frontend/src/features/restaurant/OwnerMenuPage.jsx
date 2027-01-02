@@ -57,7 +57,16 @@ function OwnerMenuPage() {
       setMessage(reason(error));
     }
   };
-
+const remove = async (dish) => {
+  if (!window.confirm(`Delete ${dish.name}?`)) return;
+  try {
+    await client.delete(`/menu-items/${dish.id}`);
+    if (editing?.id === dish.id) reset(null);
+    await load();
+  } catch (error) {
+    setMessage(reason(error));
+  }
+};
   return (
     <section className="page">
       <h1>My menu</h1>
@@ -70,7 +79,8 @@ function OwnerMenuPage() {
             <p>₹{d.price} · {d.available ? "Available" : "Sold out"}</p>
             <button onClick={() => reset(d)}>Edit</button>{" "}
             <button onClick={() => toggle(d)}>{d.available ? "Mark sold out" : "Mark available"}</button>
-          </article>
+           {" "}<button onClick={() => remove(d)}>Delete</button>
+           </article>
         ))}
       </div>
       <form className="auth-form" key={formKey} onSubmit={submit} noValidate>

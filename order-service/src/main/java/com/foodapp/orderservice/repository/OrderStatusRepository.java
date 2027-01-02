@@ -17,7 +17,11 @@ public interface OrderStatusRepository extends JpaRepository<FoodOrder, Long> {
     @Query("update FoodOrder o set o.status = 'PARTNER_ASSIGNED', o.deliveryPartnerId = :partnerId "
             + "where o.id = :id and o.status = 'ACCEPTED'")
     int assign(@Param("id") Long id, @Param("partnerId") Long partnerId);
-
+@Modifying
+@Transactional
+@Query("update FoodOrder o set o.status = 'CANCELLED' where o.id = :id and o.userId = :userId "
+        + "and o.status in ('PLACED', 'ACCEPTED', 'PARTNER_ASSIGNED')")
+int cancelByCustomer(@Param("id") Long id, @Param("userId") Long userId);
     @Transactional
     @Modifying
     @Query("update FoodOrder o set o.status = 'CANCELLED', "

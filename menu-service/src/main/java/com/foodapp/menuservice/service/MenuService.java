@@ -23,7 +23,9 @@ public class MenuService {
         copy(request, item);
         return repository.save(item);
     }
-
+public void delete(String token, Long id) {
+    repository.delete(ownedItem(token, id));
+}
     public MenuItem update(String token, Long id, MenuItemRequest request) {
         MenuItem item = ownedItem(token, id);
         copy(request, item);
