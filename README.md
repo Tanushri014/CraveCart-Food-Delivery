@@ -228,3 +228,14 @@ Checked by hand:
 - Saved addresses cannot be edited or deleted.
 - The JWT is stored in `localStorage`.
 - Ratings, online payment and live tracking are not built yet.
+
+
+Menu table:
+| DELETE | `/menu-items/{id}` | Owner | Delete a dish |
+
+Orders table:
+
+| PATCH | `/orders/{id}/cancel` | Customer | Cancel before preparation starts |
+
+
+A customer can cancel an order until the restaurant starts preparing it
